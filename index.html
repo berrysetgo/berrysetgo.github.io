@@ -200,13 +200,19 @@ svg{display:block}
 .pboard h3{font:600 clamp(16px,1.5vw,20px)/1.35 var(--race)}
 .pboard p{font:400 13px/1.5 var(--race);color:#ffc3d1}
 .pboard a{grid-column:2;grid-row:1/3;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:99px;background:#ff8fab;color:var(--wine);font:600 14px/1 var(--race);transition:transform .25s}
+/* 시디 고르기 : 많아지면 옆으로 밀어요 */
+#cds{grid-column:1/-1;display:flex;gap:6px;margin:12px -8px -6px;padding:4px;overflow-x:auto;scrollbar-width:none}#cds::-webkit-scrollbar{display:none}#cds:empty{display:none}
+#cds button{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--pop);color:var(--wine);opacity:.6;transition:opacity .25s,transform .4s cubic-bezier(.3,2.2,.5,1);
+  background:radial-gradient(circle,#fff 0 34%,#b9a6cf 36% 39%,transparent 40%),conic-gradient(from 20deg,#d9d3ea,#f7b5d6,#f9e3a8,#a9ecc9,#9cc8f5,#c9b3f5,#e9e6f2,#f5bfe0,#a6b9f3,#d9d3ea)}
+#cds [aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--wine),0 0 0 4px #ff8fab}#cds button:active{transform:scale(.9)}
 .pboard a:hover{transform:translateX(5px)}.pboard svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 @media(max-aspect-ratio:1/1){
-  .roof{height:24%}.bays{inset:24% 0 auto;height:34%}.deck{inset:58% 0 0}
+  .roof{height:20.5%}.bays{inset:20.5% 0 auto;height:34%}.deck{inset:54.5% 0 0}
   .sign{height:64px}
-  .pboard{width:min(92%,460px);bottom:auto;top:62%}
-  .kart2{width:min(46vw,24vh);bottom:3%}.tyres{width:min(25vw,13vh);left:6%;bottom:3.5%}
+  .pboard{width:min(92%,460px);bottom:auto;top:57%}
+  .kart2{width:min(46vw,20vh);bottom:3%}.tyres{width:min(25vw,11vh);left:6%;bottom:3.5%}
 }
+@media(max-aspect-ratio:1/1) and (max-height:700px){.bays{height:28.5%}.deck{inset:49% 0 0}.pboard{top:50.5%}}
 @media(max-width:480px){.sign{gap:10px;padding-inline:16px}.leds{gap:5px;padding:7px 9px}.leds i{width:11px}}
 /* 폴더폰 + 시디 */
 .mini{--m:min(50cqw,36cqh);position:relative;width:var(--m);height:calc(var(--m)*2.05);transform-style:preserve-3d;--a:#8f8ca4;--bb:#e9e8f4;--e:#55516d}
@@ -393,7 +399,7 @@ svg{display:block}
   <div class="bays" id="bays"></div>
   <div class="deck"></div>
   <button class="tyres" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 120 150" aria-hidden="true"><g transform="translate(0 104)"><path d="M6 14V30C6 48 114 48 114 30V14Z" fill="#3d1522"/><path d="M6 22C6 40 114 40 114 22" fill="none" stroke="#6b2e42" stroke-width="2"/><ellipse cx="60" cy="14" rx="54" ry="18" fill="#54202f"/><ellipse cx="60" cy="14" rx="43" ry="13.500" fill="none" stroke="#ff6f90" stroke-width="4"/><ellipse cx="60" cy="14" rx="29" ry="9" fill="#f9dfe4"/><ellipse cx="60" cy="16" rx="24" ry="6" fill="#b9264a"/></g><g transform="translate(0 66)"><path d="M6 14V30C6 48 114 48 114 30V14Z" fill="#3d1522"/><path d="M6 22C6 40 114 40 114 22" fill="none" stroke="#6b2e42" stroke-width="2"/><ellipse cx="60" cy="14" rx="54" ry="18" fill="#54202f"/><ellipse cx="60" cy="14" rx="43" ry="13.500" fill="none" stroke="#ff6f90" stroke-width="4"/><ellipse cx="60" cy="14" rx="29" ry="9" fill="#f9dfe4"/><ellipse cx="60" cy="16" rx="24" ry="6" fill="#b9264a"/></g><g transform="translate(0 28)"><path d="M6 14V30C6 48 114 48 114 30V14Z" fill="#3d1522"/><path d="M6 22C6 40 114 40 114 22" fill="none" stroke="#6b2e42" stroke-width="2"/><ellipse cx="60" cy="14" rx="54" ry="18" fill="#54202f"/><ellipse cx="60" cy="14" rx="43" ry="13.500" fill="none" stroke="#ff6f90" stroke-width="4"/><ellipse cx="60" cy="14" rx="29" ry="9" fill="#f9dfe4"/><ellipse cx="60" cy="16" rx="24" ry="6" fill="#b9264a"/></g><use href="#sberry" x="38" y="-14" width="44" height="53"/></svg></button>
-  <div class="pboard"><div aria-live="polite"><h3 id="w-t"></h3><p id="w-s"></p><a id="w-a">GO!<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div></div>
+  <div class="pboard"><div aria-live="polite"><h3 id="w-t"></h3><p id="w-s"></p><a id="w-a">GO!<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a><div id="cds"></div></div></div>
   <button class="kart2" id="kart2" type="button" aria-label="카트 출발"><svg viewBox="0 -25 130 103" aria-hidden="true"><use href="#kart-art" y="-25" width="130" height="103"/></svg></button>
 </section>
 
@@ -426,8 +432,12 @@ const CONFIG = {
   ],
   garage : [
     { ic:'🐈‍⬛', title:"NINE's iPhone", sub:'No.9 SMARTPHONE', url:'https://chacha-i.github.io/smartphone-/', toy:'phone' },
-    { ic:'🐇', title:"Ruby's iPhone", sub:'No.3 SMARTPHONE', url:'https://chacha-i.github.io/Ruby-smartphone/', toy:'phone' },
-    { ic:'🎵', title:'NANGRUB FAIR SONG', sub:'X POST', url:'https://x.com/I_chuchxu/status/2121962724632739892?a=OVfwtRk14LGxv2nrsH0&s=20', toy:'cd' }
+    { ic:'🐇', title:"Ruby's iPhone", sub:'No.3 SMARTPHONE', url:'https://chacha-i.github.io/Ruby-smartphone/', toy:'phone' }
+  ],
+  // 페어곡 : 새 곡은 맨 아래에 한 줄 추가하면 GARAGE의 ♪ 칸에 시디가 하나 늘어나요
+  songs  : [
+    { title:'NANGRUB FAIR SONG', sub:'X POST', url:'https://x.com/I_chuchxu/status/2121962724632739892?a=OVfwtRk14LGxv2nrsH0&s=20' },
+    { title:'BURNING UP THE TRACK', sub:'X POST', url:'https://x.com/I_chuchxu/status/2132853192933134437?a=RjpOK-__GL1uxDYt4TE&s=20' },
   ],
   foot   : 'PIT HOME, berrysetgo.github.io'
 };
@@ -443,7 +453,7 @@ const FLAVORS = [
   { jelly:'#17a3b8', heart:'#0a6a8c', bg:['#84cac8','#dcf2ec','#bfe4e0'], acc:'#0b6b7d', ink:'#0b414c' }
 ];
 
-const PIT = window.PIT = { flavors:FLAVORS, flavor:0, room:null, garage:CONFIG.garage, n:CONFIG.sites.length };
+const PIT = window.PIT = { flavors:FLAVORS, flavor:0, room:null, garage:[...CONFIG.garage, ...(CONFIG.songs && CONFIG.songs.length ? [{ ic:'🎵', title:'페어곡', sub:'', toy:'cd', songs:CONFIG.songs }] : [])], n:CONFIG.sites.length };
 const say = (type, detail) => dispatchEvent(new CustomEvent('pit:' + type, { detail }));
 
 const Y = [.03,-.04,.05,-.02,.04,-.05], R = [-3,2,-2,4,-4,2], SX = [1,.94,1.02,.98,.94,1.02], SY = [1.08,1.2,.98,1.16,1.1,1.02];
@@ -532,14 +542,23 @@ function site(i) {
 tabs.forEach((b, i) => { b.onclick = () => site(i === cur ? cur + 1 : i); b.onkeydown = e => { const d = { ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1 }[e.key]; if (d) { e.preventDefault(); site(cur + d); tabs[cur].focus(); } }; });
 site(0);
 /* ---------- 차고 : 셔터를 누르면 올라가요 ---------- */
-$('bays').innerHTML = CONFIG.garage.map((g, i) => { const no = (g.sub.match(/No\.(\d+)/) || [])[1];
+$('bays').innerHTML = PIT.garage.map((g, i) => { const no = (g.sub.match(/No\.(\d+)/) || [])[1];
   return `<button class="bay c${i%3}" type="button" aria-label="${esc(g.title)}"><span class="neon"></span><span class="obj toy ${g.toy === 'cd' ? '' : 'k' + i%2}">` +
     (g.toy === 'cd' ? `<span class="cd">${g.ic}</span>` : `<span class="mini" style="display:block"><span class="lo">${'<i></i>'.repeat(15)}</span><span class="up"><span class="fi"><em>${g.ic}</em></span><span class="fo"><em>${g.ic}</em></span></span></span>`) +
     `</span><span class="door"><b>${no || '♪'}</b></span></button>`; }).join('');
 const bays = all('.bay'), leds = all('.leds i'); let ledT = [];
+let open_ = 0, nth = 0;
+function board(g) { $('w-t').textContent = g.title; $('w-s').textContent = g.sub || ''; $('w-a').href = g.url; }
+function song(n) {
+  const l = PIT.garage[open_].songs; nth = (n + l.length) % l.length; board(l[nth]);
+  all('#cds button').forEach((b, k) => { b.setAttribute('aria-pressed', k === nth); if (k === nth) $('cds').scrollTo({ left:b.offsetLeft - $('cds').offsetLeft - $('cds').clientWidth/2 + 22, behavior:'smooth' }); });
+  bays[open_].querySelector('.obj').animate([{ transform:'translateX(60%) rotate(40deg)', opacity:0 }, { transform:'none', opacity:1 }], { duration:420, easing:'cubic-bezier(.3,1.4,.5,1)' });
+}
 function bay(i) {
-  const g = CONFIG.garage[i]; bays.forEach((b, k) => { b.classList.toggle('pick', k === i); b.setAttribute('aria-pressed', k === i); });
-  $('w-t').textContent = g.title; $('w-s').textContent = g.sub; $('w-a').href = g.url;
+  const g = PIT.garage[i]; if (g.songs && i === open_ && bays[i].classList.contains('pick')) return song(nth + 1);
+  open_ = i; bays.forEach((b, k) => { b.classList.toggle('pick', k === i); b.setAttribute('aria-pressed', k === i); });
+  $('cds').innerHTML = (g.songs || []).map((s, k) => `<button type="button" aria-label="${esc(s.title)}">${k + 1}</button>`).join(''); all('#cds button').forEach((b, k) => b.onclick = () => song(k));
+  g.songs ? song(g.songs.length - 1) : board(g);
   ledT.forEach(clearTimeout); leds.forEach(l => l.classList.remove('on')); ledT = leds.map((l, k) => setTimeout(() => l.classList.add('on'), 90 + k*110)); ledT.push(setTimeout(() => leds.forEach(l => l.classList.remove('on')), 1100));
   $('w-t').closest('.pboard').animate([{ transform:'none' }, { transform:'translateY(10px)' }, { transform:'none' }], { duration:420, easing:'ease-out' });
 }
